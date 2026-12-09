@@ -11,7 +11,7 @@ def vid(name, title, vertical=False):
     return f'<video controls playsinline preload="none" poster="media/{name}.jpg" style="width:100%;{mw}display:block;border-radius:12px;aspect-ratio:{"9/16" if vertical else "16/9"};background:#000" src="media/{name}.mp4" title="{title}"></video>'
 
 ICYN_PLAY = "https://icyn.prismcortex.net"
-MF_PLAY = "https://mineandfind.prismcortex.net"
+MF_PLAY = "https://beardedboardgames.com/play/mine-and-find"
 SCC_APP = "https://scc.prismcortex.net"
 BBG_SHOP = "https://beardedboardgames.com"
 # New builds, shown on the home page. (key, name, tag, logo, logo background, text, [(button, link)])
@@ -29,7 +29,7 @@ BUILDS = [
   "Become a N.E.W. you through Nutrition, Exercise and Wisdom. Recipes matched to your pantry and a shopping list, guided workouts, meditations with music, affirmations and a private journal. Works offline, and your data stays on your phone.",
   [("Open Self-Care Cortex",SCC_APP)]),
  ("mf","Mine &amp; Find","Browser game","img/mine-find-icon.png","#ffffff",
-  "The Bearded Board Games card game, now playable in your browser. Flip cards, find your shape&rsquo;s treasure, and bump rivals back to the surface. Play solo, against the computer, or pass and play with up to four miners.",
+  "The Bearded Board Games card game, now playable in your browser, free for Beard Buddies. Flip cards, find your shape&rsquo;s treasure, and bump rivals back to the surface. Play solo, against the computer, or pass and play with up to four miners.",
   [("Play Mine &amp; Find",MF_PLAY),("The card game","games.html#mine-find")]),
 ]
 def build_cards():
@@ -91,7 +91,7 @@ def page(fname, title, desc, body, head=""):
 <footer class="site"><div class="wrap">
 <div><strong>Prism Cortex Solutions</strong><br>Technology &amp; game solutions, built with love.<br>Designed by a human, built with AI. <a href="solutions.html#ai">How we work</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>Choose Love.</div>
 <div>Explore<br><a href="games.html">Game Node</a> · <a href="pos.html">POS Node (Beta)</a> · <a href="solutions.html">Web Node</a> · <a href="videos.html">Video Node</a> · <a href="music.html">Music Node</a> · <a href="gifted-gifter.html">Gifted Gifter</a> · <a href="inspiration.html">Inspiration</a> · <a href="behind-the-brain.html">Behind the Brain</a></div>
-<div>Play &amp; shop<br><a href="https://beardedboardgames.com">beardedboardgames.com</a><br><a href="https://icyn.prismcortex.net">I Crit You Not!</a><br><a href="https://mineandfind.prismcortex.net">Mine &amp; Find</a><br><a href="https://scc.prismcortex.net">Self-Care Cortex</a></div>
+<div>Play &amp; shop<br><a href="https://beardedboardgames.com">beardedboardgames.com</a><br><a href="https://icyn.prismcortex.net">I Crit You Not!</a><br><a href="https://beardedboardgames.com/play/mine-and-find">Mine &amp; Find</a><br><a href="https://scc.prismcortex.net">Self-Care Cortex</a></div>
 <div>Become a Prismatic Fanatic<br><a href="contact.html">Join the email list →</a><br>© 2026 Prism Cortex Solutions</div>
 </div></footer>
 <script>(function(){{var g=document.querySelector('.nodegraph');if(!g)return;function on(k){{g.classList.add('focus');document.querySelectorAll('[data-node="'+k+'"]').forEach(function(e){{e.classList.add('on')}})}}function off(){{g.classList.remove('focus');document.querySelectorAll('[data-node].on').forEach(function(e){{e.classList.remove('on')}})}}document.querySelectorAll('[data-node]').forEach(function(e){{e.addEventListener('mouseenter',function(){{on(e.dataset.node)}});e.addEventListener('mouseleave',off)}})}})();</script>
@@ -284,12 +284,12 @@ root.addEventListener('change',render);render();
 
 # ---------------- GAMES ----------------
 games = [
- ("Fences","Out now","Farmers compete to build fields for their animals. Lay tiles to grow your farms and collect your animals. Earn points for each animal you own, and also for completing farms you don&rsquo;t own. Each tile expands your farm but also your neighbors&rsquo;, so play strategically. Every player has a unique farmer profile that changes how they score, so every game is different!","https://beardedboardgames.com/fences"),
- ("Locked Out","Out now","It is the year 2368. You and your gang of criminals stole a spacecraft full of loot, but the ship&rsquo;s computer locked you out. Use tools to reach new areas and take back control before your resources run out, and watch out for greedy crewmates who might steal them. Escape together while grabbing as much loot as you can. If the gang fails to escape, the player with the least money wins. Winner of The Game Crafter&rsquo;s competition sponsored by Eat Lunch and Board Game and Bearded Board Games.","https://beardedboardgames.com/locked-out"),
- ("Pack Lash","Coming soon","A fast-paced, head-to-head, asymmetric card game with variable player winning conditions. Try to achieve your victory condition while preventing your opponent from achieving theirs. Designed by Craig Hughes with art by Hailey Fetting.","https://beardedboardgames.com/pack-lash"),
- ("Mine &amp; Find","Play online now","A quick and easy card game for all ages. Search the mine for your color and shape, and find carts to help you get through the mine quicker. Be the first to find all your gems to win!","https://beardedboardgames.com/mine-find"),
- ("Soccer Blocker","Coming soon","A 1 v 1 soccer duel. Out-guess, out-think and out-maneuver your opponent to work the ball down the field and take a shot on goal. First player to score three points in this fast-paced game wins!","https://beardedboardgames.com/soccer-blocker"),
- ("Fences: The Roll &amp; Write","Coming 2027","A new game in the Fences universe! Roll the dice, draft one and mark your sheet. Plan your farm by grouping outcomes in specific ways. From designers Darren Reckner and Jason Hager of Durdle Games.","https://beardedboardgames.com/fences-the-roll-write"),
+ ("Fences","Out now","Farmers compete to build fields for their animals. Lay tiles to grow your farms and collect your animals. Earn points for each animal you own, and also for completing farms you don&rsquo;t own. Each tile expands your farm but also your neighbors&rsquo;, so play strategically. Every player has a unique farmer profile that changes how they score, so every game is different!","https://beardedboardgames.com/games/fences"),
+ ("Locked Out","Out now","It is the year 2368. You and your gang of criminals stole a spacecraft full of loot, but the ship&rsquo;s computer locked you out. Use tools to reach new areas and take back control before your resources run out, and watch out for greedy crewmates who might steal them. Escape together while grabbing as much loot as you can. If the gang fails to escape, the player with the least money wins. Winner of The Game Crafter&rsquo;s competition sponsored by Eat Lunch and Board Game and Bearded Board Games.","https://beardedboardgames.com/games/locked-out"),
+ ("Pack Lash","Coming soon","A fast-paced, head-to-head, asymmetric card game with variable player winning conditions. Try to achieve your victory condition while preventing your opponent from achieving theirs. Designed by Craig Hughes with art by Hailey Fetting.","https://beardedboardgames.com/games/pack-lash"),
+ ("Mine &amp; Find","Play online now","A quick and easy card game for all ages. Search the mine for your color and shape, and find carts to help you get through the mine quicker. Be the first to find all your gems to win!","https://beardedboardgames.com/games/mine-and-find"),
+ ("Soccer Blocker","Coming soon","A 1 v 1 soccer duel. Out-guess, out-think and out-maneuver your opponent to work the ball down the field and take a shot on goal. First player to score three points in this fast-paced game wins!","https://beardedboardgames.com/games/soccer-blocker"),
+ ("Fences: The Roll &amp; Write","Coming 2027","A new game in the Fences universe! Roll the dice, draft one and mark your sheet. Plan your farm by grouping outcomes in specific ways. From designers Darren Reckner and Jason Hager of Durdle Games.","https://beardedboardgames.com/games/fences-roll-and-write"),
 ]
 IMG={"Fences":"game-fences.jpg","Locked Out":"game-locked-out.jpg","Pack Lash":"game-pack-lash.jpg","Mine &amp; Find":"game-mine-find.jpg","Soccer Blocker":"game-soccer-blocker.jpg"}
 PLAY={"Mine &amp; Find":(MF_PLAY,"Play in your browser →")}
@@ -322,16 +322,16 @@ f'''
 <div>
 <span class="tag">Browser game</span>
 <h2>Mine &amp; Find</h2>
-<p class="muted"><a href="{MF_PLAY}">mineandfind.prismcortex.net</a> · The Bearded Board Games card game, ready to play on your phone or computer before the box even ships.</p>
-<ul class="ticks"><li>Flip cards, find your shape&rsquo;s treasure, and bump rivals back to the surface</li><li>Play against the computer, pass and play with up to four miners, or dig solo</li><li>Grab your Lamp and Cart to move diagonally and ride the rails</li><li>Install it on your phone and play offline</li></ul>
-<div class="btns"><a class="btn primary" href="{MF_PLAY}">Play Mine &amp; Find</a><a class="btn" href="https://beardedboardgames.com/mine-find">The card game</a></div>
+<p class="muted">The Bearded Board Games card game, ready to play on your phone or computer before the box even ships. It&rsquo;s free for Beard Buddies: sign in at beardedboardgames.com and start digging.</p>
+<ul class="ticks"><li>Flip cards, find your shape&rsquo;s treasure, and bump rivals back to the surface</li><li>Play against the computer, pass and play with up to four miners, or dig solo</li><li>Grab your Lamp and Cart to move diagonally and ride the rails</li><li>Free with a Beard Buddy sign-in</li></ul>
+<div class="btns"><a class="btn primary" href="{MF_PLAY}">Play Mine &amp; Find</a><a class="btn" href="https://beardedboardgames.com/games/mine-and-find">The card game</a></div>
 </div>
 <div class="build-logo big" style="background:#fff"><img src="img/mine-find-icon.png" alt="Mine &amp; Find logo: a treasure chest of colorful shapes" loading="lazy"></div>
 </div></section>
 <section class="alt"><div class="wrap">
 <div class="bbg-head"><img src="img/bbg-logo.png" alt="Bearded Board Games logo"><div><h2>Bearded Board Games lineup</h2><p class="muted">Quick, fun games from St. Louis that are easy to teach and hard to put down.</p></div></div>
 <div class="grid">{cards}</div>
-<p class="muted" style="margin-top:24px">🎁 <strong>The Bearded Bundle 2026:</strong> three new games for the 2026 holiday season. <a href="https://beardedboardgames.com/bb2026-vip">Sign up for 10% off</a>.</p>
+<p class="muted" style="margin-top:24px">🎁 <strong>The Bearded Bundle 2026:</strong> three new games for the 2026 holiday season. <a href="https://beardedboardgames.com/bundle">See the Bearded Bundle</a>.</p>
 </div></section>
 ''')
 
