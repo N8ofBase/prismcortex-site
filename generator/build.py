@@ -11,6 +11,33 @@ def vid(name, title, vertical=False):
     return f'<video controls playsinline preload="none" poster="media/{name}.jpg" style="width:100%;{mw}display:block;border-radius:12px;aspect-ratio:{"9/16" if vertical else "16/9"};background:#000" src="media/{name}.mp4" title="{title}"></video>'
 
 ICYN_PLAY = "https://icyn.prismcortex.net"
+MF_PLAY = "https://mineandfind.prismcortex.net"
+SCC_APP = "https://scc.prismcortex.net"
+BBG_SHOP = "https://beardedboardgames.com"
+# New builds, shown on the home page. (key, name, tag, logo, logo background, text, [(button, link)])
+BUILDS = [
+ ("bbg","Bearded Board Games","Online store + register","img/bbg-logo.png","#0b0b12",
+  "Our own St. Louis board game shop, now running on a store and register built right here. Shop the games, pre-order the Bearded Bundle, ship or pick up, and earn Beard Bucks as a Beard Buddy, online or at the counter, all paid through Square.",
+  [("Shop beardedboardgames.com",BBG_SHOP),("About Bearded POS","pos.html")]),
+ ("icyn","I Crit You Not!","Online game","img/icyn-logo.png","#0b0b12",
+  "An 8-round duel of the mighty D20 in your browser. Fight the computer, pass and play with a friend, face the Starvos boss, or challenge anyone online with a join code in ranked duels.",
+  [("Play I Crit You Not!",ICYN_PLAY),("Game Node","games.html#icyn")]),
+ ("gg","Gifted Gifter","Web app","img/gifted-gifter.svg","#1f4d3d",
+  "Family wish lists and secret gift draws. Everyone shares what they&rsquo;d love, the draw picks who gives to whom, and nobody gets the same sweater twice.",
+  [("Open Gifted Gifter","https://giftedgifter.prismcortex.net"),("Learn more","gifted-gifter.html")]),
+ ("scc","Self-Care Cortex","Wellness app","img/self-care-cortex.png","#ffffff",
+  "Become a N.E.W. you through Nutrition, Exercise and Wisdom. Recipes matched to your pantry and a shopping list, guided workouts, meditations with music, affirmations and a private journal. Works offline, and your data stays on your phone.",
+  [("Open Self-Care Cortex",SCC_APP)]),
+ ("mf","Mine &amp; Find","Browser game","img/mine-find-icon.png","#ffffff",
+  "The Bearded Board Games card game, now playable in your browser. Flip cards, find your shape&rsquo;s treasure, and bump rivals back to the surface. Play solo, against the computer, or pass and play with up to four miners.",
+  [("Play Mine &amp; Find",MF_PLAY),("The card game","games.html#mine-find")]),
+]
+def build_cards():
+    out=[]
+    for k,n,tag,logo,bg,d,btns in BUILDS:
+        b="".join(f'<a class="btn{" primary" if i==0 else ""}" href="{u}">{t}</a>' for i,(t,u) in enumerate(btns))
+        out.append(f'<article class="build" id="build-{k}"><div class="build-logo" style="background:{bg}"><img src="{logo}" alt="{n} logo" loading="lazy"></div><div><span class="tag">{tag}</span><h3>{n}</h3><p>{d}</p><div class="btns">{b}</div></div></article>')
+    return "".join(out)
 EMAIL = "n8gr8@prismcortex.net"
 _defs,_paths = open(__file__.rsplit("/",1)[0]+"/brain_paths.txt").read().split("|||")
 BRAIN = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{_defs}<linearGradient id="pc-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset=".45" stop-color="#7a5cff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#facc15"/></linearGradient><symbol id="pc-brain" viewBox="70 150 475 525">{_paths}</symbol></defs></svg>'
@@ -64,7 +91,7 @@ def page(fname, title, desc, body, head=""):
 <footer class="site"><div class="wrap">
 <div><strong>Prism Cortex Solutions</strong><br>Technology &amp; game solutions, built with love.<br>Designed by a human, built with AI. <a href="solutions.html#ai">How we work</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>Choose Love.</div>
 <div>Explore<br><a href="games.html">Game Node</a> · <a href="pos.html">POS Node (Beta)</a> · <a href="solutions.html">Web Node</a> · <a href="videos.html">Video Node</a> · <a href="music.html">Music Node</a> · <a href="gifted-gifter.html">Gifted Gifter</a> · <a href="inspiration.html">Inspiration</a> · <a href="behind-the-brain.html">Behind the Brain</a></div>
-<div>Friends<br><a href="https://beardedboardgames.com">beardedboardgames.com</a><br><a href="https://bbg.prismcortex.net">bbg.prismcortex.net</a></div>
+<div>Play &amp; shop<br><a href="https://beardedboardgames.com">beardedboardgames.com</a><br><a href="https://icyn.prismcortex.net">I Crit You Not!</a><br><a href="https://mineandfind.prismcortex.net">Mine &amp; Find</a><br><a href="https://scc.prismcortex.net">Self-Care Cortex</a></div>
 <div>Become a Prismatic Fanatic<br><a href="contact.html">Join the email list →</a><br>© 2026 Prism Cortex Solutions</div>
 </div></footer>
 <script>(function(){{var g=document.querySelector('.nodegraph');if(!g)return;function on(k){{g.classList.add('focus');document.querySelectorAll('[data-node="'+k+'"]').forEach(function(e){{e.classList.add('on')}})}}function off(){{g.classList.remove('focus');document.querySelectorAll('[data-node].on').forEach(function(e){{e.classList.remove('on')}})}}document.querySelectorAll('[data-node]').forEach(function(e){{e.addEventListener('mouseenter',function(){{on(e.dataset.node)}});e.addEventListener('mouseleave',off)}})}})();</script>
@@ -73,7 +100,7 @@ def page(fname, title, desc, body, head=""):
 
 # ---------------- HOME ----------------
 page("index.html","Prism Cortex Solutions | Technology & Game Solutions",
-"Prism Cortex Solutions builds apps, websites, point-of-sale systems and board games. Home of I Crit You Not!, Bearded POS, and Choose Love.",
+"Prism Cortex Solutions builds apps, websites, point-of-sale systems and games. Home of I Crit You Not!, Mine & Find, Gifted Gifter, Self-Care Cortex, Bearded POS and Choose Love.",
 f'''
 <section class="hero"><div class="wrap">
 <img src="img/logo.png" alt="Powered by Prism Cortex Solutions" style="width:min(680px,100%);margin-bottom:28px">
@@ -92,10 +119,10 @@ f'''
 <div class="node-list">
  <article class="node" data-node="game" style="--c:#ff4fd8"><span class="term"></span><div><img class="node-logo" src="img/icyn-logo.png" alt="I Crit You Not! logo"><span class="tag">Online Game</span><h3>Game Node</h3>
   <p><strong>I Crit You Not!</strong> An 8-round duel of the mighty D20, playable in your browser. Fight the computer, pass and play with a friend, take on the Starvos boss, or challenge anyone online with a join code in ranked duels.</p>
-  <p>Board games are created and released with Bearded Board Games at <a href="https://beardedboardgames.com">beardedboardgames.com</a> (see <a href="https://bbg.prismcortex.net">bbg.prismcortex.net</a>).</p>
+  <p>Board games are created and released with Bearded Board Games at <a href="https://beardedboardgames.com">beardedboardgames.com</a>.</p>
   <a class="more" href="games.html">Enter the Game Node →</a></div></article>
  <article class="node" data-node="pos" style="--c:#facc15"><span class="term"></span><div><span class="tag">Point of sale · Beta</span><h3>Point of Sale Node <span class="beta">BETA</span></h3>
-  <p><strong>Bearded POS</strong>, now in beta, is being built to run the register for Bearded Board Games: cash, card and split payments, barcode scanning, inventory, refunds, end-of-day drawer counts and Beard Bucks loyalty. The same core powers custom systems for other local shops.</p>
+  <p><strong>Bearded POS</strong>, in beta, now runs the online store and register for Bearded Board Games: cash, card and split payments, barcode scanning, inventory, refunds, end-of-day drawer counts and Beard Bucks loyalty. The same core powers custom systems for other local shops.</p>
   <a class="more" href="pos.html">Build your POS →</a></div></article>
  <article class="node" data-node="web" style="--c:#22d3ee"><span class="term"></span><div><span class="tag">Web · Beta</span><h3>Web Node <span class="beta">BETA</span></h3>
   <p>Websites, online stores, crowdfunding pages and companion apps for creators and small businesses. Designed, built and supported locally.</p>
@@ -109,18 +136,25 @@ f'''
 </div></div>
 </div></section>
 
-<section><div class="wrap feature">
+<section id="new"><div class="wrap">
+<span class="eyebrow">Fresh from the Cortex</span>
+<h2>New builds, made with love</h2>
+<p class="muted">Five things I&rsquo;ve built this season, each one live and ready for you to try. Every one was designed by a human and built with AI, one idea at a time.</p>
+<div class="builds">{build_cards()}</div>
+</div></section>
+
+<section class="alt"><div class="wrap feature">
 <div>
 <span class="eyebrow">Board game creation &amp; release</span>
 <h2>From prototype to the table</h2>
-<p class="muted">Prism Cortex is a creative partner behind <strong>Bearded Board Games</strong> from St. Louis: quick, fun games that are easy to teach and hard to put down. Fences, Locked Out and more are out now, and Pack Lash, Mine &amp; Find and Soccer Blocker are on the way.</p>
+<p class="muted">Prism Cortex is a creative partner behind <strong>Bearded Board Games</strong> from St. Louis: quick, fun games that are easy to teach and hard to put down. Fences, Locked Out and more are out now, Pack Lash, Mine &amp; Find and Soccer Blocker are on the way, and you can already play <a href="{MF_PLAY}">Mine &amp; Find in your browser</a>.</p>
 <ul class="ticks"><li>Game design, playtesting and rulebooks</li><li>Print &amp; play, production and launch</li><li>Release and sales at beardedboardgames.com</li></ul>
-<div class="btns"><a class="btn primary" href="https://beardedboardgames.com">Visit beardedboardgames.com</a><a class="btn" href="https://bbg.prismcortex.net">bbg.prismcortex.net</a></div>
+<div class="btns"><a class="btn primary" href="https://beardedboardgames.com">Visit beardedboardgames.com</a><a class="btn" href="{MF_PLAY}">Play Mine &amp; Find</a></div>
 </div>
 <div class="logo-wall"><img class="bbg" src="img/bbg-logo.png" alt="Bearded Board Games logo"><img src="img/game-fences.jpg" alt="Fences cover" loading="lazy"><img src="img/game-locked-out.jpg" alt="Locked Out cover" loading="lazy"><img src="img/game-pack-lash.jpg" alt="Pack Lash cover" loading="lazy"><img src="img/game-mine-find.jpg" alt="Mine &amp; Find cover" loading="lazy"><img src="img/game-soccer-blocker.jpg" alt="Soccer Blocker cover" loading="lazy"><img src="img/icyn-logo.png" alt="I Crit You Not! cover" loading="lazy"></div>
 </div></section>
 
-<section class="alt"><div class="wrap feature">
+<section><div class="wrap feature">
 <div><img src="img/choose-love.jpg" alt="Choose Love: a rainbow brain flowing into a rainbow heart" style="border-radius:var(--r)"></div>
 <div>
 <span class="eyebrow">Music Node</span>
@@ -130,7 +164,7 @@ f'''
 </div>
 </div></section>
 
-<section><div class="wrap">
+<section class="alt"><div class="wrap">
 <p class="quote">“Combining my 2 favorite things, music and gaming.”</p>
 <p class="muted">Who&rsquo;s behind the brain? Meet N8, the musician, game designer and dreamer who runs Prism Cortex, in <a href="behind-the-brain.html">Behind the Brain</a>.</p>
 </div></section>
@@ -219,6 +253,9 @@ f"""
  <div class="card"><span class="tag">Online Game</span><h3>I Crit You Not!</h3><p>A browser duel with computer, pass and play, boss and online modes.</p><a class="more" href="{ICYN_PLAY}">Play at icyn.prismcortex.net →</a></div>
  <div class="card"><span class="tag">Point of sale · Beta</span><h3>Bearded POS</h3><p>Register, inventory, customers and an online store for an independent board game shop. In beta.</p><a class="more" href="pos.html">See the POS →</a></div>
  <div class="card"><span class="tag">Web app</span><h3>Gifted Gifter</h3><p>Family wish lists and secret gift draws, with live updates and accounts for kids.</p><a class="more" href="gifted-gifter.html">See Gifted Gifter →</a></div>
+ <div class="card"><span class="tag">Online store</span><h3>beardedboardgames.com</h3><p>A board game shop&rsquo;s own store, wired to its register: Square checkout, ship or pick up, pre-orders and Beard Buddy loyalty.</p><a class="more" href="{BBG_SHOP}">Visit the shop →</a></div>
+ <div class="card"><span class="tag">Wellness app</span><h3>Self-Care Cortex</h3><p>Nutrition, exercise and wisdom in one phone app that works offline and keeps your data on your device.</p><a class="more" href="{SCC_APP}">Open Self-Care Cortex →</a></div>
+ <div class="card"><span class="tag">Browser game</span><h3>Mine &amp; Find</h3><p>A family card game turned into a phone-friendly browser game, with a computer opponent and a solo mode.</p><a class="more" href="{MF_PLAY}">Play Mine &amp; Find →</a></div>
  <div class="card"><span class="tag">Website</span><h3>prismcortex.net</h3><p>This site, rebuilt from a Square Online store into a fast static site.</p></div>
 </div>
 </div></section>
@@ -250,23 +287,24 @@ games = [
  ("Fences","Out now","Farmers compete to build fields for their animals. Lay tiles to grow your farms and collect your animals. Earn points for each animal you own, and also for completing farms you don&rsquo;t own. Each tile expands your farm but also your neighbors&rsquo;, so play strategically. Every player has a unique farmer profile that changes how they score, so every game is different!","https://beardedboardgames.com/fences"),
  ("Locked Out","Out now","It is the year 2368. You and your gang of criminals stole a spacecraft full of loot, but the ship&rsquo;s computer locked you out. Use tools to reach new areas and take back control before your resources run out, and watch out for greedy crewmates who might steal them. Escape together while grabbing as much loot as you can. If the gang fails to escape, the player with the least money wins. Winner of The Game Crafter&rsquo;s competition sponsored by Eat Lunch and Board Game and Bearded Board Games.","https://beardedboardgames.com/locked-out"),
  ("Pack Lash","Coming soon","A fast-paced, head-to-head, asymmetric card game with variable player winning conditions. Try to achieve your victory condition while preventing your opponent from achieving theirs. Designed by Craig Hughes with art by Hailey Fetting.","https://beardedboardgames.com/pack-lash"),
- ("Mine &amp; Find","Coming soon","A quick and easy card game for all ages. Search the mine for your color and shape, and find carts to help you get through the mine quicker. Be the first to find all your gems to win!","https://beardedboardgames.com/mine-find"),
+ ("Mine &amp; Find","Play online now","A quick and easy card game for all ages. Search the mine for your color and shape, and find carts to help you get through the mine quicker. Be the first to find all your gems to win!","https://beardedboardgames.com/mine-find"),
  ("Soccer Blocker","Coming soon","A 1 v 1 soccer duel. Out-guess, out-think and out-maneuver your opponent to work the ball down the field and take a shot on goal. First player to score three points in this fast-paced game wins!","https://beardedboardgames.com/soccer-blocker"),
  ("Fences: The Roll &amp; Write","Coming 2027","A new game in the Fences universe! Roll the dice, draft one and mark your sheet. Plan your farm by grouping outcomes in specific ways. From designers Darren Reckner and Jason Hager of Durdle Games.","https://beardedboardgames.com/fences-the-roll-write"),
 ]
 IMG={"Fences":"game-fences.jpg","Locked Out":"game-locked-out.jpg","Pack Lash":"game-pack-lash.jpg","Mine &amp; Find":"game-mine-find.jpg","Soccer Blocker":"game-soccer-blocker.jpg"}
-cards = "".join(f'<div class="card">{"<img class=cover src=img/"+IMG[n]+" alt=\""+n+" cover\" loading=lazy>" if n in IMG else ""}<span class="tag{"" if s=="Out now" else " soon"}">{s}</span><h3>{n}</h3><p>{d}</p><a class="more" href="{u}">Details →</a></div>' for n,s,d,u in games)
+PLAY={"Mine &amp; Find":(MF_PLAY,"Play in your browser →")}
+cards = "".join(f'<div class="card"{" id=mine-find" if n in PLAY else ""}>{"<img class=cover src=img/"+IMG[n]+" alt=\""+n+" cover\" loading=lazy>" if n in IMG else ""}<span class="tag{"" if s in ("Out now","Play online now") else " soon"}">{s}</span><h3>{n}</h3><p>{d}</p>{"<a class=more href="+PLAY[n][0]+">"+PLAY[n][1]+"</a>" if n in PLAY else ""}<a class="more" href="{u}">Details →</a></div>' for n,s,d,u in games)
 pc = [("D20 On The Money","A dice game where the d20 decides your fortune."),
       ("Jibe Card Game","A fast card game.")]
 pcards = "".join(f'<div class="card"><span class="tag">Prism Cortex original</span><h3>{n}</h3><p>{d}</p></div>' for n,d in pc)
 page("games.html","Game Node | Prism Cortex Solutions",
-"Board game creation and release with Bearded Board Games of St. Louis: Fences, Locked Out, Pack Lash, Mine & Find, Soccer Blocker and more.",
+"Play I Crit You Not! and Mine & Find in your browser, and meet the Bearded Board Games lineup from St. Louis: Fences, Locked Out, Pack Lash, Soccer Blocker and more.",
 f'''
 <section class="hero"><div class="wrap">
 <span class="eyebrow">Game Node</span>
 <h1>Games made <span class="grad">to be played again</span></h1>
 <p class="lead">We make I Crit You Not! for the browser, and we design, test, print and release board games with Bearded Board Games, a St. Louis studio led by Adam Collins, Tim Forbis and Nate Sloan. Releases and the shop live at beardedboardgames.com.</p>
-<div class="btns"><a class="btn primary" href="https://beardedboardgames.com">Shop at beardedboardgames.com</a><a class="btn" href="https://bbg.prismcortex.net">Board games at bbg.prismcortex.net</a></div>
+<div class="btns"><a class="btn primary" href="https://beardedboardgames.com">Shop at beardedboardgames.com</a><a class="btn" href="#play-mine-find">Play Mine &amp; Find</a></div>
 </div></section>
 {BANNER}
 <section class="alt" id="icyn"><div class="wrap feature">
@@ -280,7 +318,17 @@ f'''
 </div>
 <div>{yt("RUon07ukD30","Learn to play I Crit You Not! with Lettuce Talk Games")}</div>
 </div></section>
-<section><div class="wrap">
+<section id="play-mine-find"><div class="wrap feature">
+<div>
+<span class="tag">Browser game</span>
+<h2>Mine &amp; Find</h2>
+<p class="muted"><a href="{MF_PLAY}">mineandfind.prismcortex.net</a> · The Bearded Board Games card game, ready to play on your phone or computer before the box even ships.</p>
+<ul class="ticks"><li>Flip cards, find your shape&rsquo;s treasure, and bump rivals back to the surface</li><li>Play against the computer, pass and play with up to four miners, or dig solo</li><li>Grab your Lamp and Cart to move diagonally and ride the rails</li><li>Install it on your phone and play offline</li></ul>
+<div class="btns"><a class="btn primary" href="{MF_PLAY}">Play Mine &amp; Find</a><a class="btn" href="https://beardedboardgames.com/mine-find">The card game</a></div>
+</div>
+<div class="build-logo big" style="background:#fff"><img src="img/mine-find-icon.png" alt="Mine &amp; Find logo: a treasure chest of colorful shapes" loading="lazy"></div>
+</div></section>
+<section class="alt"><div class="wrap">
 <div class="bbg-head"><img src="img/bbg-logo.png" alt="Bearded Board Games logo"><div><h2>Bearded Board Games lineup</h2><p class="muted">Quick, fun games from St. Louis that are easy to teach and hard to put down.</p></div></div>
 <div class="grid">{cards}</div>
 <p class="muted" style="margin-top:24px">🎁 <strong>The Bearded Bundle 2026:</strong> three new games for the 2026 holiday season. <a href="https://beardedboardgames.com/bb2026-vip">Sign up for 10% off</a>.</p>
